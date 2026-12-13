@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FindItCampus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .logout-button {
+            background: #ef4444;
+            color: white;
+        }
+
+        .refresh-button {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        main {
+            width: min(1200px, 92%);
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 22px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0f172a0a;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin: 0 0 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 30px;
+            margin: 0;
+            color: #1d4ed8;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px #0f172a0a;
+            margin-bottom: 24px;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .panel-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+            color: #1e293b;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: #3b82f6;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .primary-button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .action-button {
+            padding: 8px 10px;
+            margin: 2px;
+            font-size: 12px;
+        }
+
+        .edit-button {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .delete-button {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #e2e8f0;
+        }
+
+        .status.approved,
+        .status.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notice {
+            margin-top: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .notice.success {
+            color: #15803d;
+        }
+
+        .notice.error {
+            color: #b91c1c;
+        }
+
+        .notice.info {
+            color: #1d4ed8;
+        }
+
+        .password-help {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .password-panel {
+            max-width: 650px;
+        }
+
+        .password-panel .form-group {
+            margin-bottom: 17px;
+        }
+
+        .empty-state {
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>FindItCampus Admin</h1>
+        <p>Administrator workspace</p>
+    </div>
+
+    <div class="header-actions">
+        <button class="refresh-button" id="refreshButton" type="button">
+            Refresh
+        </button>
+
+        <button class="logout-button" id="logoutButton" type="button">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="welcome">
+        <h2>Admin Dashboard</h2>
+        <p>Manage reported items and keep track of campus activity.</p>
+        <p id="pageNotice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Dashboard statistics -->
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Items</p>
+            <h3 id="totalItems">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Items</p>
+            <h3 id="pendingItems">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Approved Items</p>
+            <h3 id="approvedItems">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Rejected Items</p>
+            <h3 id="rejectedItems">0</h3>
+        </div>
+    </section>
+
+    <!-- Add or edit item -->
+    <section class="panel" id="itemFormPanel">
+        <h2 id="itemFormTitle">Add New Item</h2>
+        <p class="panel-description">
+            Add a found item or update an existing item.
+        </p>
+
+        <form id="itemForm">
+            <input type="hidden" id="itemId" name="id">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input
+                        id="itemName"
+                        name="item_name"
+                        type="text"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Documents">Documents</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemType">Item Type</label>
+                    <select id="itemType" name="item_type" required>
+                        <option value="">Select Type</option>
+                        <option value="Lost">Lost</option>
+                        <option value="Found">Found</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemStatus">Status</label>
+                    <select id="itemStatus" name="status" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input
+                        id="location"
+                        name="location"
+                        type="text"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="itemDate">Date</label>
+                    <input
+                        id="itemDate"
+                        name="item_date"
+                        type="date"
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter item details"
+                    ></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="saveItemButton"
+                >
+                    Save Item
+                </button>
+
+                <button
+                    type="button"
+                    class="refresh-button"
+                    id="cancelEditButton"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+            </div>
+
+            <p id="itemFormNotice" class="notice" role="status"></p>
+        </form>
+    </section>
+
+    <!-- All items -->
+    <section class="panel">
+        <h2>All Reported Items</h2>
+        <p class="panel-description">
+            View, edit, and delete reported items.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="itemsTableBody">
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            Loading items...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Change admin password -->
+    <section class="panel password-panel" id="changePasswordPanel">
+        <h2>Change Admin Password</h2>
+
+        <p class="panel-description">
+            Update your administrator password. Your current password
+            is required to authorize this change.
+        </p>
+
+        <form id="changePasswordForm">
+            <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input
+                    type="password"
+                    id="currentPassword"
+                    name="current_password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input
+                    type="password"
+                    id="newPassword"
+                    name="new_password"
+                    minlength="12"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    required
+                >
+                <small class="password-help">
+                    Use at least 12 characters. Do not reuse a password
+                    from another website.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirm_password"
+                    minlength="12"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-actions">
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="changePasswordButton"
+                >
+                    Change Password
+                </button>
+            </div>
+
+            <p
+                id="passwordNotice"
+                class="notice"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>FindItCampus · Administrator workspace · Local development</p>
+</footer>
+
+<script>
+"use strict";
+
+const API_BASE = "http://127.0.0.1:8000/api";
+
+const SESSION_URL = `${API_BASE}/admin_session.php`;
+const ITEMS_URL = `${API_BASE}/items.php`;
+const LOGOUT_URL = `${API_BASE}/admin_logout.php`;
+const CHANGE_PASSWORD_URL = `${API_BASE}/change_admin_password.php`;
+
+const itemForm = document.getElementById("itemForm");
+const itemFormTitle = document.getElementById("itemFormTitle");
+const itemFormNotice = document.getElementById("itemFormNotice");
+const itemsTableBody = document.getElementById("itemsTableBody");
+const pageNotice = document.getElementById("pageNotice");
+
+const changePasswordForm =
+    document.getElementById("changePasswordForm");
+const passwordNotice = document.getElementById("passwordNotice");
+const changePasswordButton =
+    document.getElementById("changePasswordButton");
+
+let items = [];
+let isLoadingItems = false;
+
+/* Display a message safely */
+function showNotice(element, message, type = "info") {
+    element.textContent = message;
+    element.className = `notice ${type}`;
+}
+
+/* Read JSON responses safely */
+async function readResponse(response) {
+    const text = await response.text();
+
+    let data;
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        throw new Error("Invalid server response. Check the PHP server.");
+    }
+
+    if (!response.ok || data.success === false) {
+        if (response.status === 401) {
+            window.location.href = "admin.html";
+            throw new Error("Your admin session has expired.");
+        }
+
+        throw new Error(data.message || `Request failed (${response.status}).`);
+    }
+
+    return data;
+}
+
+/* Verify that the administrator is logged in */
+async function verifyAdminSession() {
+    try {
+        const response = await fetch(SESSION_URL, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const data = await readResponse(response);
+
+        if (data.success === false || data.logged_in === false) {
+            window.location.href = "admin.html";
+            return false;
+        }
+
+        return true;
+    } catch (error) {
+        showNotice(
+            pageNotice,
+            error.message || "Unable to verify admin session.",
+            "error"
+        );
+
+        if (error.message.includes("session")) {
+            return false;
+        }
+
+        return false;
+    }
+}
+
+/* Load items from backend */
+async function loadItems() {
+    if (isLoadingItems) return;
+
+    isLoadingItems = true;
+    itemsTableBody.innerHTML = `
+        <tr>
+            <td colspan="7" class="empty-state">Loading items...</td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch(ITEMS_URL, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const data = await readResponse(response);
+
+        // Supports APIs returning either an array or {items: [...]}
+        if (Array.isArray(data)) {
+            items = data;
+        } else if (Array.isArray(data.items)) {
+            items = data.items;
+        } else if (Array.isArray(data.data)) {
+            items = data.data;
+        } else {
+            items = [];
+        }
+
+        renderItems();
+        updateStatistics();
+
+    } catch (error) {
+        itemsTableBody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-state"></td>
+            </tr>
+        `;
+
+        itemsTableBody.querySelector(".empty-state").textContent =
+            error.message || "Unable to load items.";
+
+        showNotice(pageNotice, error.message, "error");
+    } finally {
+        isLoadingItems = false;
+    }
+}
+
+/* Display item rows */
+function renderItems() {
+    itemsTableBody.replaceChildren();
+
+    if (items.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 7;
+        cell.className = "empty-state";
+        cell.textContent = "No items found.";
+
+        row.appendChild(cell);
+        itemsTableBody.appendChild(row);
+        return;
+    }
+
+    items.forEach(item => {
+        const row = document.createElement("tr");
+
+        const values = [
+            item.id ?? "",
+            item.item_name ?? item.name ?? "",
+            item.category ?? "",
+            item.item_type ?? item.type ?? "",
+            item.location ?? "",
+            item.status ?? "Pending"
+        ];
+
+        values.forEach((value, index) => {
+            const cell = document.createElement("td");
+            cell.textContent = String(value);
+
+            if (index === 5) {
+                const status = document.createElement("span");
+                status.className =
+                    "status " + String(value).toLowerCase();
+                status.textContent = String(value);
+                cell.replaceChildren(status);
+            }
+
+            row.appendChild(cell);
+        });
+
+        const actionsCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "action-button edit-button";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => editItem(item));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "action-button delete-button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteItem(item));
+
+        actionsCell.append(editButton, deleteButton);
+        row.appendChild(actionsCell);
+
+        itemsTableBody.appendChild(row);
+    });
+}
+
+/* Update dashboard counts */
+function updateStatistics() {
+    document.getElementById("totalItems").textContent = items.length;
+
+    document.getElementById("pendingItems").textContent =
+        items.filter(item =>
+            String(item.status || "Pending").toLowerCase() === "pending"
+        ).length;
+
+    document.getElementById("approvedItems").textContent =
+        items.filter(item =>
+            String(item.status || "").toLowerCase() === "approved"
+        ).length;
+
+    document.getElementById("rejectedItems").textContent =
+        items.filter(item =>
+            String(item.status || "").toLowerCase() === "rejected"
+        ).length;
+}
+
+/* Reset item form */
+function resetItemForm() {
+    itemForm.reset();
+    document.getElementById("itemId").value = "";
+    itemFormTitle.textContent = "Add New Item";
+    document.getElementById("saveItemButton").textContent = "Save Item";
+    document.getElementById("cancelEditButton").hidden = true;
+    showNotice(itemFormNotice, "");
+}
+
+/* Fill form for editing */
+function editItem(item) {
+    document.getElementById("itemId").value = item.id ?? "";
+    document.getElementById("itemName").value =
+        item.item_name ?? item.name ?? "";
+    document.getElementById("category").value = item.category ?? "";
+    document.getElementById("itemType").value =
+        item.item_type ?? item.type ?? "";
+    document.getElementById("itemStatus").value =
+        item.status ?? "Pending";
+    document.getElementById("location").value = item.location ?? "";
+    document.getElementById("itemDate").value =
+        String(item.item_date ?? item.date ?? "").slice(0, 10);
+    document.getElementById("description").value =
+        item.description ?? "";
+
+    itemFormTitle.textContent = "Edit Item";
+    document.getElementById("saveItemButton").textContent = "Update Item";
+    document.getElementById("cancelEditButton").hidden = false;
+
+    itemForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+/* Add or update item */
+itemForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const saveButton = document.getElementById("saveItemButton");
+    const id = document.getElementById("itemId").value;
+
+    const payload = {
+        item_name: document.getElementById("itemName").value.trim(),
+        category: document.getElementById("category").value,
+        item_type: document.getElementById("itemType").value,
+        status: document.getElementById("itemStatus").value,
+        location: document.getElementById("location").value.trim(),
+        item_date: document.getElementById("itemDate").value,
+        description: document.getElementById("description").value.trim()
+    };
+
+    if (!payload.item_name || !payload.category ||
+        !payload.item_type || !payload.location) {
+        showNotice(itemFormNotice, "Please complete all required fields.", "error");
+        return;
+    }
+
+    saveButton.disabled = true;
+    showNotice(itemFormNotice, "Saving item...", "info");
+
+    try {
+        const response = await fetch(ITEMS_URL, {
+            method: id ? "PUT" : "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(id ? { ...payload, id } : payload)
+        });
+
+        const data = await readResponse(response);
+
+        showNotice(
+            itemFormNotice,
+            data.message || (id ? "Item updated successfully." : "Item added successfully."),
+            "success"
+        );
+
+        resetItemForm();
+        await loadItems();
+
+    } catch (error) {
+        showNotice(itemFormNotice, error.message, "error");
+    } finally {
+        saveButton.disabled = false;
+    }
+});
+
+/* Cancel edit */
+document.getElementById("cancelEditButton").addEventListener("click", resetItemForm);
+
+/* Delete item */
+async function deleteItem(item) {
+    if (!confirm(`Are you sure you want to delete "${item.item_name ?? item.name ?? "this item"}"?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(ITEMS_URL, {
+            method: "DELETE",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({ id: item.id })
+        });
+
+        const data = await readResponse(response);
+
+        showNotice(
+            pageNotice,
+            data.message || "Item deleted successfully.",
+            "success"
+        );
+
+        await loadItems();
+
+    } catch (error) {
+        showNotice(pageNotice, error.message, "error");
+    }
+}
+
+/* Change admin password */
+changePasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const currentPassword =
+        document.getElementById("currentPassword").value;
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (newPassword.length < 12 || newPassword.length > 72) {
+        showNotice(
+            passwordNotice,
+            "New password must be between 12 and 72 characters.",
+            "error"
+        );
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        showNotice(
+            passwordNotice,
+            "New password and confirmation do not match.",
+            "error"
+        );
+        return;
+    }
+
+    if (currentPassword === newPassword) {
+        showNotice(
+            passwordNotice,
+            "Choose a password different from your current password.",
+            "error"
+        );
+        return;
+    }
+
+    changePasswordButton.disabled = true;
+    changePasswordButton.textContent = "Changing Password...";
+
+    showNotice(passwordNotice, "Verifying current password...", "info");
+
+    try {
+        const response = await fetch(CHANGE_PASSWORD_URL, {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                current_password: currentPassword,
+                new_password: newPassword
+            })
+        });
+
+        const data = await readResponse(response);
+
+        showNotice(
+            passwordNotice,
+            data.message || "Password changed successfully.",
+            "success"
+        );
+
+        changePasswordForm.reset();
+
+    } catch (error) {
+        showNotice(
+            passwordNotice,
+            error.message || "Unable to change password.",
+            "error"
+        );
+    } finally {
+        changePasswordButton.disabled = false;
+        changePasswordButton.textContent = "Change Password";
+    }
+});
+
+/* Refresh dashboard */
+document.getElementById("refreshButton").addEventListener("click", loadItems);
+
+/* Logout */
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    const button = document.getElementById("logoutButton");
+    button.disabled = true;
+
+    try {
+        await fetch(LOGOUT_URL, {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+    } catch (error) {
+        console.error("Logout request failed:", error);
+    } finally {
+        window.location.href = "admin.html";
+    }
+});
+
+/* Start dashboard */
+async function initializeDashboard() {
+    const loggedIn = await verifyAdminSession();
+
+    if (loggedIn) {
+        await loadItems();
+    }
+}
+
+initializeDashboard();
+</script>
+
+</body>
+</html>
